@@ -1,24 +1,29 @@
 class Solution {
 public:
     bool isValid(string s) {
-
-       stack<int> st;
-       for(char c:s){
-        if(c=='('|| c=='['||c=='{')
+        stack<int> st;
+        for(char c:s)
         {
-            st.push(c);
-            continue;
+            if(c=='(' || c=='[' || c=='{')
+            {
+                st.push(c);
+                continue;
+            }
+
+            if(st.empty()){
+                return false;
+            }
+
+            if(c==')'&&st.top()=='('||c==']'&&st.top()=='['||c=='}'&&st.top()=='{')
+            {
+                st.pop();
+            }else
+            {
+                return false;
+            }
         }
 
-        if(st.empty()){
-            return false;
-        }
-
-        if(c==')' && st.top()=='('||c==']' && st.top()=='['||c=='}'&&st.top()=='{')
-            st.pop();
-       else{
-        return false;
-       }}
-       return st.empty();
-}
+        return st.empty();
+    
+    }
 };
