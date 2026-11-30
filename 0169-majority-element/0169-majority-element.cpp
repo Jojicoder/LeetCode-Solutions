@@ -3,19 +3,26 @@ public:
     int majorityElement(vector<int>& nums) {
 
 
-       map<int,int> mp;
-
+       int candi = 0;
+       int count = 0;
        for(int n: nums)
-       {
-        mp[n]++;
-       }
-    auto max_it = max_element(
-        mp.begin(),mp.end(),[](const auto& a,const auto& b){
-            return a.second < b.second;
+        {
+            if(count ==0)
+            {
+                candi = n;
+            }
+
+            if(candi == n)
+            {
+                count++;
+            }
+            else
+            {
+                count--;
+            }
         }
-    );
-    
-    return max_it->first;
+
+        return candi;
     }
 };
 
