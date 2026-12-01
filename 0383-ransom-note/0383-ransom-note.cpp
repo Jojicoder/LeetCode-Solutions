@@ -3,22 +3,21 @@ public:
     bool canConstruct(string ransomNote, string magazine) {
        unordered_map<char,int> mp;
 
-       for(char c: magazine)
-       {
+       for(char c:magazine){
         mp[c]++;
        }
 
-        for(char c:ransomNote){
+       for(char c:ransomNote)
+       {
             if(mp.contains(c)){
                 mp[c]--;
                 if(mp[c]==0)
-                    mp.erase(c);
+                mp.erase(c);
             }else{
-                return false;
+            return false;
             }
-        }
-           
-        return true;
-
-   }
+       }
+   
+      return true;
+}
 };
