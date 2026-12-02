@@ -16,12 +16,6 @@ public:
             mp.erase(c);
         }
      }
-     if(mp.empty())
-     {
-        return true;
-     }else
-     {
-        return false;
-     }
+     return mp.empty();
     }
 };
