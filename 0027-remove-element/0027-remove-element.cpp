@@ -4,13 +4,13 @@ public:
         
 
         int k = 0;
-        for(int i=0;i<nums.size();i++)
+        for(int i = 0; i<nums.size();i++)
         {
-            if(nums[i] != val){
-                nums[k] =nums[i];
-            k++;
+            if(nums[i]!=val)
+            {
+                nums[k] = nums[i];
+                k++;
             }
-            
         }
         return k;
     }
