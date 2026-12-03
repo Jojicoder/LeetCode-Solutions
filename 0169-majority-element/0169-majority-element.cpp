@@ -2,26 +2,23 @@ class Solution {
 public:
     int majorityElement(vector<int>& nums) {
 
+        int candi = 0;
+        int count = 0;
 
-       int candi = 0;
-       int count = 0;
-       for(int n: nums)
+        for(int n: nums)
         {
-            if(count ==0)
+            if(count == 0)
             {
                 candi = n;
             }
-
+            
             if(candi == n)
             {
                 count++;
-            }
-            else
-            {
+            }else{
                 count--;
             }
         }
-
         return candi;
     }
 };
