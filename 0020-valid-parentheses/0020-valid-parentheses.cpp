@@ -3,10 +3,8 @@ public:
     bool isValid(string s) {
         stack<int> st;
 
-        for(char c:s)
-        {
-            if(c=='(' || c=='{'||c=='[')
-            {
+        for(char c :s){
+            if(c=='('||c=='['||c=='{'){
                 st.push(c);
                 continue;
             }
@@ -16,11 +14,10 @@ public:
                 return false;
             }
 
-            if(c==')' && st.top()=='('||c==']' && st.top()=='['||c=='}' && st.top()=='{')
+            if(c==')'&&st.top()=='('||c==']'&&st.top()=='['||c=='}'&&st.top()=='{')
             {
                 st.pop();
-            }else
-            {
+            }else{
                 return false;
             }
         }
