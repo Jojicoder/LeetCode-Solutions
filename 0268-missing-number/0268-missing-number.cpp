@@ -2,12 +2,13 @@ class Solution {
 public:
     int missingNumber(vector<int>& nums) {
         
-      for(int i = 0; i<nums.size();i++){
-        if(find(nums.begin(),nums.end(),i)==nums.end())
+        int n = nums.size();
+        int total = n*(n+1)/2;
+
+        for(int num: nums)
         {
-            return i;
-        }
-      }
-      return nums.size();
+            total -=num;
+        }      
+return total;
     }   
 };
