@@ -3,19 +3,17 @@
 class Solution {
 public:
     bool isAnagram(string s, string t) {
-     unordered_map<char,int> mp;
-
-     for(char c:s){
-        mp[c]++;
-     }
-
-     for(int c:t){
-        mp[c]--;
-        if(mp[c]==0)
-        {
-            mp.erase(c);
+        unordered_map<char,int> mp;
+        for(char c:s){
+            mp[c]++;
         }
-     }
-     return mp.empty();
+        
+        for(char c:t){
+            mp[c]--;
+            if(mp[c]==0){
+                mp.erase(c);
+            }
+        }
+        return mp.empty();
     }
 };
