@@ -1,17 +1,17 @@
 class Solution {
 public:
     vector<int> intersection(vector<int>& nums1, vector<int>& nums2) {
-    unordered_map<int,int> mp;
-    for(int n: nums1){
-        mp[n]++;
-    }
-    vector<int> result;
-    for(int n:nums2){
-        if(mp.contains(n)){
-            result.push_back(n);
-            mp.erase(n);
+    unordered_set<int> se;
+        for(int n: nums1){
+                se.insert(n);
         }
-    }
-    return result;
+    vector<int> result;
+        for(int n: nums2){
+            if(se.contains(n)){
+                result.push_back(n);
+                se.erase(n);
+            }
+        }
+        return result;
       }
 };
