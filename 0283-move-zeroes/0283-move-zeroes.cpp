@@ -5,7 +5,10 @@ public:
             for(int i =0; i< nums.size();i++){
 
                 if(nums[i]!=0){
-                    swap(nums[i],nums[k]);
+                    if(k!=i){
+                         swap(nums[i],nums[k]);
+                    }
+                   
                     k++;
                 }
             }
