@@ -1,11 +1,10 @@
 class Solution {
 public:
     bool isPalindrome(string s) {
-        int left = 0;
+        int left =0;
         int right = s.size()-1;
-
-        while(left < right)
-        {
+        
+        while(left < right){
             if(!isalnum(s[left])){
                 left++;
                 continue;
@@ -20,9 +19,11 @@ public:
             {
                 return false;
             }
+
             left++;
             right--;
         }
+
         return true;
     }
 };
